@@ -1,0 +1,2162 @@
+{
+    "2025-01": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 59158238,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.11,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 3475226,
+            "num_row_groups": 4,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2024-12-31 20:47:55",
+                "max": "2025-02-01 00:00:44",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2024-12-18 07:52:40",
+                "max": "2025-02-01 23:44:11",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 540149,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "276423.57",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 540149,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 540149,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-900.0",
+                "max": "863372.12",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-7.5",
+                "max": "15.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-86.0",
+                "max": "400.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-126.94",
+                "max": "170.94",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-901.0",
+                "max": "863380.37",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 540149,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 540149,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "0.75",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-02": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-02.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 60343086,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.11,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 3577543,
+            "num_row_groups": 4,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2025-01-31 22:22:53",
+                "max": "2025-03-01 00:06:32",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2025-01-31 22:30:00",
+                "max": "2025-03-01 23:13:42",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 806937,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "228782.51",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 806937,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 806937,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-1807.6",
+                "max": "132531.36",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-7.5",
+                "max": "22.55",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-220.0",
+                "max": "440.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-113.93",
+                "max": "115.87",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1832.85",
+                "max": "132555.41",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 806937,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 806937,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "1.25",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-03": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-03.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 69964745,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.09,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 4145257,
+            "num_row_groups": 4,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2007-12-05 18:45:00",
+                "max": "2025-04-01 00:00:17",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2007-12-05 19:02:00",
+                "max": "2025-04-03 14:07:50",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 916663,
+                "status": "ok",
+                "complete": true
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "320136.29",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 916663,
+                "status": "ok",
+                "complete": true
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 916663,
+                "status": "ok",
+                "complete": true
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-999.0",
+                "max": "46263.88",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-9.25",
+                "max": "13.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-92.09",
+                "max": "290.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-142.17",
+                "max": "916.87",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1000.0",
+                "max": "46269.44",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 916663,
+                "status": "ok",
+                "complete": true
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 916663,
+                "status": "ok",
+                "complete": true
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "1.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-04": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-04.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 67352824,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.1,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 3970553,
+            "num_row_groups": 4,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2025-03-31 23:45:01",
+                "max": "2025-05-01 00:48:13",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2025-03-31 23:54:54",
+                "max": "2025-05-01 21:42:14",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 745730,
+                "status": "ok",
+                "complete": true
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "386088.43",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 745730,
+                "status": "ok",
+                "complete": true
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 745730,
+                "status": "ok",
+                "complete": true
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-1777.5",
+                "max": "1777.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-10.0",
+                "max": "25.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-75.0",
+                "max": "525.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-122.99",
+                "max": "122.99",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1793.37",
+                "max": "1793.37",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 745730,
+                "status": "ok",
+                "complete": true
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 745730,
+                "status": "ok",
+                "complete": true
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "0.75",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-05": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-05.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 77837865,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.08,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 4591845,
+            "num_row_groups": 5,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2009-01-01 00:20:39",
+                "max": "2025-06-01 00:04:31",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2009-01-01 00:20:49",
+                "max": "2025-06-04 11:17:10",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 1196176,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "263103.98",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 1196176,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 1196176,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-998.0",
+                "max": "1583.6",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-17.39",
+                "max": "133.6",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "22.14",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-90.44",
+                "max": "443.21",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-148.17",
+                "max": "148.17",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1147.17",
+                "max": "1614.29",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 1196176,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 1196176,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "1.25",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-06": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 73542954,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.09,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 4322960,
+            "num_row_groups": 5,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2025-05-31 22:34:26",
+                "max": "2025-06-30 23:59:59",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2025-05-31 22:43:36",
+                "max": "2025-07-01 22:36:42",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 1212946,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "261262.39",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 1212946,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 1212946,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-990.0",
+                "max": "325478.05",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-7.5",
+                "max": "42.46",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-21.74",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-70.07",
+                "max": "960.94",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-109.06",
+                "max": "716.05",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-994.25",
+                "max": "325528.45",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 1212946,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 1212946,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "1.25",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-07": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-07.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 66943728,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.1,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 3898963,
+            "num_row_groups": 4,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2009-01-01 08:52:26",
+                "max": "2025-07-31 23:59:59",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2009-01-01 10:00:26",
+                "max": "2025-08-03 17:03:02",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 1038755,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "397994.37",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 1038755,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 1038755,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-1591.3",
+                "max": "2495.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-7.5",
+                "max": "15.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "5243.38",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-52.75",
+                "max": "500.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-112.84",
+                "max": "204.18",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1634.75",
+                "max": "5297.87",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 1038755,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 1038755,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "1.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-08": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-08.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 62293743,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.11,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 3574091,
+            "num_row_groups": 4,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2009-01-01 12:52:15",
+                "max": "2025-09-01 00:00:29",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2009-01-01 13:12:15",
+                "max": "2025-09-02 08:17:29",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 886234,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "274082.38",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 886234,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 886234,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-1143.3",
+                "max": "2092.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-7.5",
+                "max": "15.75",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-85.29",
+                "max": "500.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-90.0",
+                "max": "116.05",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1151.23",
+                "max": "2123.44",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 886234,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 886234,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "0.75",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-09": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-09.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 72432945,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.09,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 4251015,
+            "num_row_groups": 5,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2025-08-31 23:45:38",
+                "max": "2025-10-01 00:00:11",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2025-08-31 23:46:43",
+                "max": "2025-10-03 14:49:31",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "8",
+                "null_count": 1067195,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "318608.57",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 1067195,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 1067195,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-998.0",
+                "max": "323800.27",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-7.5",
+                "max": "38.61",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-88.55",
+                "max": "400.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-109.06",
+                "max": "134.06",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1002.25",
+                "max": "323820.17",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 1067195,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 1067195,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "1.75",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-10": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-10.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 75267589,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.09,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 4428699,
+            "num_row_groups": 5,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2025-09-30 22:54:51",
+                "max": "2025-11-01 00:32:12",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2025-09-30 23:04:41",
+                "max": "2025-11-03 09:38:20",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 990887,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "276333.48",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 990887,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 990887,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-800.0",
+                "max": "1071.9",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-7.5",
+                "max": "23.69",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-90.0",
+                "max": "550.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-95.0",
+                "max": "141.18",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-801.0",
+                "max": "1104.59",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 990887,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 990887,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "0.75",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-11": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-11.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 71134255,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.09,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 4181444,
+            "num_row_groups": 4,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2008-12-31 23:04:21",
+                "max": "2025-11-30 23:59:59",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2008-12-31 23:32:25",
+                "max": "2025-12-01 21:41:00",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "8",
+                "null_count": 1014740,
+                "status": "ok",
+                "complete": true
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "256067.65",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 1014740,
+                "status": "ok",
+                "complete": true
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 1014740,
+                "status": "ok",
+                "complete": true
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-1508.7",
+                "max": "1508.7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-8.5",
+                "max": "15.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "10.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-333.33",
+                "max": "575.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-115.05",
+                "max": "300.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "2.5",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1514.45",
+                "max": "1514.45",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 1014740,
+                "status": "ok",
+                "complete": true
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 1014740,
+                "status": "ok",
+                "complete": true
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "0.75",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    },
+    "2025-12": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-12.parquet",
+        "status": "ok",
+        "error": null,
+        "file_size_bytes": 73701327,
+        "read_cost": {
+            "bytes_fetched": 65536,
+            "pct_of_file": 0.09,
+            "block_size": 5242880
+        },
+        "metadata": {
+            "num_rows": 4305006,
+            "num_row_groups": 5,
+            "created_by": "parquet-cpp-arrow version 16.1.0"
+        },
+        "schema": {
+            "VendorID": "int32",
+            "tpep_pickup_datetime": "timestamp[us]",
+            "tpep_dropoff_datetime": "timestamp[us]",
+            "passenger_count": "int64",
+            "trip_distance": "double",
+            "RatecodeID": "int64",
+            "store_and_fwd_flag": "large_string",
+            "PULocationID": "int32",
+            "DOLocationID": "int32",
+            "payment_type": "int64",
+            "fare_amount": "double",
+            "extra": "double",
+            "mta_tax": "double",
+            "tip_amount": "double",
+            "tolls_amount": "double",
+            "improvement_surcharge": "double",
+            "total_amount": "double",
+            "congestion_surcharge": "double",
+            "Airport_fee": "double",
+            "cbd_congestion_fee": "double"
+        },
+        "stats": {
+            "VendorID": {
+                "min": "1",
+                "max": "7",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_pickup_datetime": {
+                "min": "2025-11-30 20:48:56",
+                "max": "2025-12-31 23:59:59",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tpep_dropoff_datetime": {
+                "min": "2025-11-30 20:57:48",
+                "max": "2026-01-05 13:00:34",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "passenger_count": {
+                "min": "0",
+                "max": "9",
+                "null_count": 1195482,
+                "status": "no min/max",
+                "complete": false
+            },
+            "trip_distance": {
+                "min": "-0.0",
+                "max": "322576.17",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "RatecodeID": {
+                "min": "1",
+                "max": "99",
+                "null_count": 1195482,
+                "status": "no min/max",
+                "complete": false
+            },
+            "store_and_fwd_flag": {
+                "min": "N",
+                "max": "Y",
+                "null_count": 1195482,
+                "status": "no min/max",
+                "complete": false
+            },
+            "PULocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "DOLocationID": {
+                "min": "1",
+                "max": "265",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "payment_type": {
+                "min": "0",
+                "max": "4",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "fare_amount": {
+                "min": "-1377.1",
+                "max": "2157.6",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "extra": {
+                "min": "-7.5",
+                "max": "15.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "mta_tax": {
+                "min": "-0.5",
+                "max": "96.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tip_amount": {
+                "min": "-96.5",
+                "max": "800.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "tolls_amount": {
+                "min": "-106.93",
+                "max": "106.93",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "improvement_surcharge": {
+                "min": "-1.0",
+                "max": "1.0",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "total_amount": {
+                "min": "-1382.85",
+                "max": "2162.35",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            },
+            "congestion_surcharge": {
+                "min": "-2.5",
+                "max": "2.5",
+                "null_count": 1195482,
+                "status": "no min/max",
+                "complete": false
+            },
+            "Airport_fee": {
+                "min": "-1.75",
+                "max": "6.75",
+                "null_count": 1195482,
+                "status": "no min/max",
+                "complete": false
+            },
+            "cbd_congestion_fee": {
+                "min": "-0.75",
+                "max": "0.75",
+                "null_count": 0,
+                "status": "ok",
+                "complete": true
+            }
+        }
+    }
+}

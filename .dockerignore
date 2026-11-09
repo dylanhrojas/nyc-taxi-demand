@@ -1,0 +1,16 @@
+.git/
+.github/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+data/
+*.parquet
+docs/
+infra/
+scripts/
+*.md
+.pre-commit-config.yaml

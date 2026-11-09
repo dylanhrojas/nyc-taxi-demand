@@ -158,11 +158,11 @@ The names from files will be kept. Athena will lowercase them. They will be rena
 
 ### Pickup dates outside the year
 
-Only rows with pickup in 2025-01-01 to 2025-12-31 (pickup >= 2025-01-01 and < 2026-01-01) will be kept. This will omit 2007 and 2009 rows, late-2024 rows.  
+Only rows with pickup in 2025-01-01 to 2025-12-31 (pickup >= 2025-01-01 and < 2026-01-01) will be kept. This will omit 2007 and 2009 rows, late-2024 rows.
 
 ### Dropoff before pickup / impossible durations
 
-Rows where dropoff <= pickup will be dropped. Any trip with a duration greater than 0 is kept. The maximum duration will be 24 hours. 
+Rows where dropoff <= pickup will be dropped. Any trip with a duration greater than 0 is kept. The maximum duration will be 24 hours.
 
 ### Negative or extreme amounts
 

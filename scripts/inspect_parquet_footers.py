@@ -65,8 +65,7 @@ for u in urls:
             results[key]["read_cost"] = {
                 "bytes_fetched": f.cache.total_requested_bytes,
                 "pct_of_file": round(
-                    (f.cache.total_requested_bytes / results[key]["file_size_bytes"])
-                    * 100,
+                    (f.cache.total_requested_bytes / results[key]["file_size_bytes"]) * 100,
                     2,
                 ),
                 "block_size": f.cache.blocksize,
@@ -80,7 +79,7 @@ for u in urls:
 
             results[key]["schema"] = {
                 name: str(typ)
-                for name, typ in zip(pf.schema_arrow.names, pf.schema_arrow.types)
+                for name, typ in zip(pf.schema_arrow.names, pf.schema_arrow.types, strict=True)
             }
 
             results[key]["stats"] = get_stats(pf)

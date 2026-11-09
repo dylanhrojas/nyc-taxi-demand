@@ -15,3 +15,8 @@ data/
 
 # Editor
 .vscode/
+
+# Terraform
+*.tfstate*
+.terraform/
+*.tfvars

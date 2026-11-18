@@ -13,4 +13,3 @@ docs/
 infra/
 scripts/
 *.md
-.pre-commit-config.yaml

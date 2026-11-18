@@ -40,6 +40,11 @@ jobs:
           uv run ruff format --check .
 
 
+      - name: Lint SQL
+        run: |
+          uv run sqlfluff lint sql/
+
+
       - name: Run tests
         run: |
           uv run pytest

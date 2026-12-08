@@ -63,7 +63,7 @@ resource "aws_athena_workgroup" "nyc_taxi" {
   force_destroy = true
 
   configuration {
-    enforce_workgroup_configuration    = true
+    enforce_workgroup_configuration    = false # CTAS need external_location
     publish_cloudwatch_metrics_enabled = true
     bytes_scanned_cutoff_per_query     = 10737418240 # 10 GB, same as the console one
 

@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS nyc_taxi.curated_hourly
 WITH (
     format = 'PARQUET',
-    partitioned_by = ARRAY['month_key']
+    partitioned_by = ARRAY['month_key'],
+    external_location = 's3://<BUCKET>/curated/curated_hourly/'
 ) AS
 
 WITH base AS (

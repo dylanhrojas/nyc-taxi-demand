@@ -15,7 +15,10 @@
 -- LIMIT 20;
 
 CREATE TABLE nyc_taxi.hourly_base
-WITH (format = 'PARQUET') AS
+WITH (
+    format = 'PARQUET',
+    external_location = 's3://<BUCKET>/curated/hourly_base/'
+) AS
 
 WITH top_zones AS (
     SELECT zone_id

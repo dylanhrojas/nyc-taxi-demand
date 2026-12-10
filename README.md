@@ -37,6 +37,11 @@ Takeaways:
 - Partitioning by month cuts data scanned by 91% compared with unpartitioned Parquet.
 - Median runtime drops from 1.71 s (CSV) to 0.78 s (partitioned Parquet), a smaller gain than in data scanned.
 
+## Running the SQL
+
+The SQL files use `<BUCKET>` as a placeholder for the S3 bucket name created by Terraform
+(`nyc-taxi-demand-<account_id>`). Replace it before running the queries in Athena.
+
 ## Data source
 
 See [data sources](docs/data_sources.md).

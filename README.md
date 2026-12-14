@@ -1,5 +1,7 @@
 # NYC Taxi Demand Forecasting on AWS
 
+[![CI](https://github.com/dylanhrojas/nyc-taxi-demand/actions/workflows/ci.yml/badge.svg)](https://github.com/dylanhrojas/nyc-taxi-demand/actions/workflows/ci.yml)
+
 Hourly taxi demand forecasting for NYC's 20 busiest pickup zones, built on S3 and Athena. Work in progress.
 
 - Data: NYC yellow-taxi trips (2025), 12 months, ~48.7M rows.

@@ -1,5 +1,7 @@
 import pandas as pd
 
+from src.models.metrics import mae, wape
+
 TEST_MONTHS = ("2025-09", "2025-10", "2025-11", "2025-12")
 
 
@@ -30,3 +32,31 @@ def split_fold(data: pd.DataFrame, test_month: str) -> tuple[pd.DataFrame, pd.Da
         raise ValueError("train and test must not be empty")
 
     return train, test
+
+
+def run_backtest(data: pd.DataFrame, model, model_name: str) -> pd.DataFrame:
+    """Traverse TEST_MONTHS and run backtest for model using fit and predict.
+
+    Args:
+        data (pd.DataFrame): rows for backtest, splitting for training and testing.
+        model: baseline or trained model with `fit(train)` and `predict(rows)` methods.
+        model_name (str): label written in the `model` column of the results.
+
+    Returns:
+        pd.DataFrame: A row by fold with `model`, `test_month`, `mae` and `wape`.
+    """
+    backtest_result = {"model": [], "test_month": [], "mae": [], "wape": []}
+
+    for test_month in TEST_MONTHS:
+        train, test = split_fold(data, test_month=test_month)
+        model.fit(train)
+        predictions = model.predict(test.drop(columns="pickups"))
+        mae_fold = mae(test["pickups"], predictions)
+        wape_fold = wape(test["pickups"], predictions)
+
+        backtest_result["model"].append(model_name)
+        backtest_result["test_month"].append(test_month)
+        backtest_result["mae"].append(mae_fold)
+        backtest_result["wape"].append(wape_fold)
+
+    return pd.DataFrame(backtest_result)

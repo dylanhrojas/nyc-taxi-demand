@@ -1,7 +1,8 @@
 import pandas as pd
 import pytest
 
-from src.models.backtest import split_fold
+from src.models.backtest import TEST_MONTHS, run_backtest, split_fold
+from src.models.baselines import SeasonalNaive
 
 
 def _make_month_rows():
@@ -43,3 +44,29 @@ def test_split_fold_raises_on_empty_fold():
 
     with pytest.raises(ValueError, match="empty"):
         split_fold(data, "2025-12")
+
+
+def test_run_backtest_returns_metrics_per_fold():
+    data = pd.DataFrame(
+        {
+            "hour_ts": pd.to_datetime(
+                [
+                    "2025-08-31 23:00",
+                    "2025-09-01 00:00",
+                    "2025-10-01 00:00",
+                    "2025-11-01 00:00",
+                    "2025-12-01 00:00",
+                ]
+            ),
+            "pickups": [10, 10, 20, 40, 50],
+            "lag_168h": [10.0, 8.0, 25.0, 40.0, 40.0],
+        }
+    )
+
+    result = run_backtest(data, SeasonalNaive(), "seasonal_naive")
+
+    assert isinstance(result, pd.DataFrame)
+    assert result["model"].tolist() == ["seasonal_naive"] * 4
+    assert result["test_month"].tolist() == list(TEST_MONTHS)
+    assert result["mae"].tolist() == pytest.approx([2, 5, 0, 10])
+    assert result["wape"].tolist() == pytest.approx([0.2, 0.25, 0.0, 0.2])

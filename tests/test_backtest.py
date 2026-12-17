@@ -66,7 +66,7 @@ def test_run_backtest_returns_metrics_per_fold():
     result = run_backtest(data, SeasonalNaive(), "seasonal_naive")
 
     assert isinstance(result, pd.DataFrame)
-    assert result["model"].tolist() == ["seasonal_naive"] * 4
-    assert result["test_month"].tolist() == list(TEST_MONTHS)
-    assert result["mae"].tolist() == pytest.approx([2, 5, 0, 10])
-    assert result["wape"].tolist() == pytest.approx([0.2, 0.25, 0.0, 0.2])
+    assert result["model"].tolist() == ["seasonal_naive"] * 5
+    assert result["test_month"].tolist() == list(TEST_MONTHS) + ["overall"]
+    assert result["mae"].tolist() == pytest.approx([2, 5, 0, 10, 4.25])
+    assert result["wape"].tolist() == pytest.approx([0.2, 0.25, 0.0, 0.2, 17 / 120])

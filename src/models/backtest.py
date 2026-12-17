@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 
 from src.models.metrics import mae, wape
@@ -43,10 +44,12 @@ def run_backtest(data: pd.DataFrame, model, model_name: str) -> pd.DataFrame:
         model_name (str): label written in the `model` column of the results.
 
     Returns:
-        pd.DataFrame: A row by fold with `model`, `test_month`, `mae` and `wape`.
+        pd.DataFrame: A row by fold with `model`, `test_month`, `mae` and `wape`
+        and overall results.
     """
     backtest_result = {"model": [], "test_month": [], "mae": [], "wape": []}
 
+    true_by_fold, pred_by_fold = [], []
     for test_month in TEST_MONTHS:
         train, test = split_fold(data, test_month=test_month)
         model.fit(train)
@@ -58,5 +61,16 @@ def run_backtest(data: pd.DataFrame, model, model_name: str) -> pd.DataFrame:
         backtest_result["test_month"].append(test_month)
         backtest_result["mae"].append(mae_fold)
         backtest_result["wape"].append(wape_fold)
+
+        true_by_fold.append(test["pickups"].to_numpy())
+        pred_by_fold.append(predictions)
+
+    all_true = np.concatenate(true_by_fold)
+    all_pred = np.concatenate(pred_by_fold)
+
+    backtest_result["model"].append(model_name)
+    backtest_result["test_month"].append("overall")
+    backtest_result["mae"].append(mae(all_true, all_pred))
+    backtest_result["wape"].append(wape(all_true, all_pred))
 
     return pd.DataFrame(backtest_result)

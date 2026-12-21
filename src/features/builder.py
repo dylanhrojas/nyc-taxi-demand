@@ -1,4 +1,5 @@
 import pandas as pd
+from pandas.tseries.holiday import USFederalHolidayCalendar
 
 
 def build_features(data: pd.DataFrame) -> pd.DataFrame:
@@ -12,6 +13,9 @@ def build_features(data: pd.DataFrame) -> pd.DataFrame:
             7 days (shifts of 24 to 168 hours).
         mean_prev_day: mean of `pickups` over the whole previous calendar day,
             the same value for all 24 rows of a day.
+        is_holiday: 1 if the date is a US federal holiday, else 0.
+        is_holiday_adjacent: 1 if the previous or the next day is a US federal
+            holiday, else 0. It does not depend on `is_holiday`.
 
     Args:
         data (pd.DataFrame): hourly rows with `zone_id`, `hour_ts` and `pickups`.
@@ -38,5 +42,20 @@ def build_features(data: pd.DataFrame) -> pd.DataFrame:
 
     prev_day_keys = pd.MultiIndex.from_arrays([features["zone_id"], date - pd.Timedelta(days=1)])
     features["mean_prev_day"] = daily_mean.reindex(prev_day_keys).to_numpy()
+
+    holidays = USFederalHolidayCalendar().holidays(
+        start=features["hour_ts"].min() - pd.Timedelta(days=1),
+        end=features["hour_ts"].max() + pd.Timedelta(days=1),
+    )
+
+    features["is_holiday"] = (features["hour_ts"].dt.normalize().isin(holidays)).astype("int")
+    features["is_holiday_adjacent"] = (
+        ((features["hour_ts"].dt.normalize() - pd.Timedelta(days=1)).isin(holidays))
+        | ((features["hour_ts"].dt.normalize() + pd.Timedelta(days=1)).isin(holidays))
+    ).astype("int")
+
+    features["hour_of_day"] = features["hour_ts"].dt.hour
+    features["dow"] = features["hour_ts"].dt.day_of_week
+    features["month"] = features["hour_ts"].dt.month
 
     return features

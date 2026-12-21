@@ -100,5 +100,22 @@ def test_output_keeps_same_rows_and_order():
     pass
 
 
-def test_is_holiday_flags_known_holiday():
-    pass
+def test_is_holiday_flags_known_holiday(data_random):
+    result = build_features(data_random)
+    date = result["hour_ts"].dt.normalize()
+
+    cases = [
+        # (date, is_holiday, is_holiday_adjacent)
+        ("2025-06-12", 0, 0),
+        ("2025-06-18", 0, 1),
+        ("2025-06-19", 1, 0),
+        ("2025-06-20", 0, 1),
+        ("2025-07-03", 0, 1),
+        ("2025-07-04", 1, 0),
+        ("2025-07-05", 0, 1),
+    ]
+    for day, expected_holiday, expected_adjacent in cases:
+        day_rows = result[date == pd.Timestamp(day)]
+        assert len(day_rows) == 48
+        assert (day_rows["is_holiday"] == expected_holiday).all()
+        assert (day_rows["is_holiday_adjacent"] == expected_adjacent).all()

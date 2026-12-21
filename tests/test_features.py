@@ -64,6 +64,11 @@ def test_lags_and_rolling_features_match_known_values(data_known):
     assert row_132["lag_24h"] == 1346
     assert row_132["lag_168h"] == 1202
 
+    assert row_48["mean_7d_same_hour"] == 274
+    assert row_48["mean_prev_day"] == 347.5
+    assert row_132["mean_7d_same_hour"] == 1274
+    assert row_132["mean_prev_day"] == 1347.5
+
     first_48 = result[(result["zone_id"] == 48) & (result["hour_ts"] == "2025-06-10 00:00")].iloc[0]
     day2_48 = result[(result["zone_id"] == 48) & (result["hour_ts"] == "2025-06-11 00:00")].iloc[0]
 
@@ -71,6 +76,16 @@ def test_lags_and_rolling_features_match_known_values(data_known):
     assert pd.isna(first_48["lag_168h"])
     assert day2_48["lag_24h"] == 0
     assert pd.isna(day2_48["lag_168h"])
+
+    assert pd.isna(first_48["mean_7d_same_hour"])
+    assert pd.isna(first_48["mean_prev_day"])
+    assert pd.isna(day2_48["mean_7d_same_hour"])
+    assert day2_48["mean_prev_day"] == 11.5
+
+    day8_48 = result[(result["zone_id"] == 48) & (result["hour_ts"] == "2025-06-17 00:00")].iloc[0]
+
+    assert day8_48["mean_7d_same_hour"] == 72
+    assert day8_48["mean_prev_day"] == 155.5
 
 
 def test_output_has_no_forbidden_columns():

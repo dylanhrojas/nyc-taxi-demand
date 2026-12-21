@@ -33,7 +33,7 @@
 | `lag_168h` | Same hour the previous week, before the origin |
 | `hour_of_day` | Derived from `hour_ts`, known in advance |
 | `dow` | Derived from `hour_ts` |
-| `month_key` | Derived from `hour_ts` |
+| `month` | Derived from `hour_ts` |
 | `zone_id` | Used as a categorical variable, not numeric |
 
 ### Forbidden
@@ -50,7 +50,7 @@
 |---|---|
 | `roll_avg_24h` | Ends at the previous hour (`1 PRECEDING`), so for any row after 00:00 its window includes data after the origin |
 
-### New features (to build)
+### New features
 
 | Feature | Definition |
 |---|---|
@@ -60,3 +60,16 @@
 | `is_holiday_adjacent` | 1 if the day before or after is a US federal holiday |
 
 All windows are computed per zone and end before the origin.
+
+## Time zone and DST
+
+`hour_ts` is New York local wall-clock time, with no time zone. Every zone has exactly 24 rows per day.
+
+Two DST hours are anomalous (all zones summed):
+
+| Date and hour | Pickups | Same hour previous Sunday | Cause |
+|---|---|---|---|
+| 2025-03-09 02:00 | 0 | 2,104 | Spring forward: the hour does not exist |
+| 2025-11-02 01:00 | 4,731 | 3,301 | Fall back: the hour happens twice and both are summed |
+
+Lags count rows, not clock time, so they are off by one hour around these days. The two rows are kept as they are: 2 days out of 365.

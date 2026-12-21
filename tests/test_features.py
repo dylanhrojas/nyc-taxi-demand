@@ -88,16 +88,40 @@ def test_lags_and_rolling_features_match_known_values(data_known):
     assert day8_48["mean_prev_day"] == 155.5
 
 
-def test_output_has_no_forbidden_columns():
-    pass
+def test_output_has_no_forbidden_columns(data_random):
+    result = build_features(data_random)
+    feature_cols = [c for c in result.columns if c not in ("zone_id", "hour_ts", "pickups")]
+    prohibited = {"zone_rank", "lag_1h", "roll_avg_24h", "pickups"}
+    forbidden = prohibited - {"pickups"}
+
+    assert set(feature_cols).isdisjoint(prohibited)
+    assert forbidden.isdisjoint(result.columns)
 
 
-def test_zones_are_independent():
-    pass
+def test_zones_are_independent(data_random):
+    changed = data_random.copy()
+    changed.loc[changed["zone_id"] == 48, "pickups"] += 10000
+
+    before = build_features(data_random)
+    after = build_features(changed)
+
+    is_zone_132 = before["zone_id"] == 132
+
+    feature_cols = [c for c in before.columns if c not in ("zone_id", "hour_ts", "pickups")]
+    assert not before.loc[~is_zone_132, "lag_24h"].equals(after.loc[~is_zone_132, "lag_24h"])
+    pd.testing.assert_frame_equal(
+        before.loc[is_zone_132, feature_cols], after.loc[is_zone_132, feature_cols]
+    )
 
 
-def test_output_keeps_same_rows_and_order():
-    pass
+def test_output_keeps_same_rows_and_order(data_random):
+    result = build_features(data_random)
+
+    assert len(result) == len(data_random)
+    pd.testing.assert_series_equal(result["zone_id"], data_random["zone_id"])
+    pd.testing.assert_series_equal(result["hour_ts"], data_random["hour_ts"])
+    pd.testing.assert_index_equal(result.index, data_random.index)
+    assert list(data_random.columns) == ["zone_id", "hour_ts", "pickups"]
 
 
 def test_is_holiday_flags_known_holiday(data_random):

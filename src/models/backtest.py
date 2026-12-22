@@ -11,7 +11,7 @@ def split_fold(data: pd.DataFrame, test_month: str) -> tuple[pd.DataFrame, pd.Da
 
     Args:
         data (pd.DataFrame): complete DataFrame, with `hour_ts`.
-        test_month (str): test month as "YYYY-MM", for example "2025-09".
+        test_month (str): test month as "YYYY-MM", for example "2025-09". Default TEST_MONTHS.
 
     Raises:
         ValueError: if `hour_ts` not in columns.
@@ -35,7 +35,9 @@ def split_fold(data: pd.DataFrame, test_month: str) -> tuple[pd.DataFrame, pd.Da
     return train, test
 
 
-def run_backtest(data: pd.DataFrame, model, model_name: str) -> pd.DataFrame:
+def run_backtest(
+    data: pd.DataFrame, model, model_name: str, test_months: tuple[str, ...] | None = TEST_MONTHS
+) -> pd.DataFrame:
     """Traverse TEST_MONTHS and run backtest for model using fit and predict.
 
     Args:
@@ -50,7 +52,7 @@ def run_backtest(data: pd.DataFrame, model, model_name: str) -> pd.DataFrame:
     backtest_result = {"model": [], "test_month": [], "mae": [], "wape": []}
 
     true_by_fold, pred_by_fold = [], []
-    for test_month in TEST_MONTHS:
+    for test_month in test_months:
         train, test = split_fold(data, test_month=test_month)
         model.fit(train)
         predictions = model.predict(test.drop(columns="pickups"))

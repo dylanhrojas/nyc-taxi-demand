@@ -5,6 +5,29 @@ import pytest
 from src.models.baselines import Last24hAverage, SeasonalNaive
 
 
+def _make_day_rows():
+    rows = pd.DataFrame(
+        {
+            "zone_id": [1, 1, 1, 1, 2, 2, 2, 2],
+            "hour_ts": pd.to_datetime(
+                [
+                    "2025-09-01 00:00",
+                    "2025-09-01 05:00",
+                    "2025-09-02 00:00",
+                    "2025-09-02 05:00",
+                    "2025-09-01 00:00",
+                    "2025-09-01 05:00",
+                    "2025-09-02 00:00",
+                    "2025-09-02 05:00",
+                ]
+            ),
+            "roll_avg_24h": [10.0, 91.0, 20.0, 92.0, 30.0, 93.0, 40.0, 94.0],
+        }
+    )
+
+    return rows
+
+
 def test_predict_returns_lag_168h_in_order():
     rows = pd.DataFrame({"zone_id": [1, 1, 2, 2], "lag_168h": [30.0, 10.0, 40.0, 20.0]})
 
@@ -42,29 +65,6 @@ def test_predict_does_not_share_memory_with_rows():
     result[0] = 99.0
 
     np.testing.assert_array_equal(rows["lag_168h"], [1.0, 2.0, 3.0])
-
-
-def _make_day_rows():
-    rows = pd.DataFrame(
-        {
-            "zone_id": [1, 1, 1, 1, 2, 2, 2, 2],
-            "hour_ts": pd.to_datetime(
-                [
-                    "2025-09-01 00:00",
-                    "2025-09-01 05:00",
-                    "2025-09-02 00:00",
-                    "2025-09-02 05:00",
-                    "2025-09-01 00:00",
-                    "2025-09-01 05:00",
-                    "2025-09-02 00:00",
-                    "2025-09-02 05:00",
-                ]
-            ),
-            "roll_avg_24h": [10.0, 91.0, 20.0, 92.0, 30.0, 93.0, 40.0, 94.0],
-        }
-    )
-
-    return rows
 
 
 def test_last24h_repeats_origin_value_per_zone_and_day():

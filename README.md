@@ -19,7 +19,7 @@ See [cleaning rules](docs/sql_checks.md).
     - Times Sq/Theatre District is the most stable (0.34), followed by JFK (0.37)
     - May has the highest average pickups (176)
     - August has the lowest average pickups (134)
-- Status: Model, API and dashboard pending
+- Status: Model trained and backtested; API and dashboard pending
 
 ## Query Optimization
 
@@ -38,6 +38,25 @@ Takeaways:
 - Partitioned Parquet scans about 480x less data than CSV.
 - Partitioning by month cuts data scanned by 91% compared with unpartitioned Parquet.
 - Median runtime drops from 1.71 s (CSV) to 0.78 s (partitioned Parquet), a smaller gain than in data scanned.
+
+## Forecast results
+
+Hourly pickups per zone, forecast 24 hours ahead. LightGBM is compared with two
+baselines using a rolling-origin backtest: for each test month (Sep to Dec 2025)
+the model trains on all data before that month, never on a random split.
+Parameters were chosen on Jun to Aug, before any test month.
+
+MAE in pickups per zone and hour (lower is better):
+
+| Model | Sep | Oct | Nov | Dec | Overall |
+|---|---:|---:|---:|---:|---:|
+| Seasonal naive (same hour last week) | 33.41 | 27.54 | 35.93 | 50.26 | 36.82 |
+| Last-24h average | 97.86 | 102.04 | 99.60 | 93.92 | 98.35 |
+| LightGBM | 27.74 | 21.41 | 26.04 | 28.43 | 25.89 |
+| Error reduction vs seasonal naive | 17.0% | 22.2% | 27.5% | 43.4% | 29.7% |
+
+Overall WAPE is 15.4% for LightGBM against 21.9% for seasonal naive.
+Full tables (MAE, WAPE, parameters) in [docs/results_table.md](docs/results_table.md).
 
 ## Running the SQL
 

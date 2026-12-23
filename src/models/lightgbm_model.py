@@ -33,6 +33,8 @@ DEFAULT_FEATURES = [
 
 CATEGORICAL_FEATURES = ["zone_id"]
 
+TUNED_PARAMS = {"num_leaves": 63, "learning_rate": 0.1, "min_child_samples": 100, "objective": "l1"}
+
 
 class LightGBMForecaster:
     """LightGBM forecaster of hourly `pickups` per zone.
@@ -109,13 +111,13 @@ class LightGBMForecaster:
             RuntimeError: if `fit` has not been called.
 
         Returns:
-            np.ndarray: predictions in the same order as `rows`.
+            np.ndarray: predictions clipped at zero in the same order as `rows`.
         """
         if self.model is None:
             raise RuntimeError("model is not fitted, call fit first")
 
         X = self._prepare(rows)
-        pred = self.model.predict(X)
+        pred = np.clip(self.model.predict(X), 0, None)
 
         return np.asarray(pred, dtype=float)
 

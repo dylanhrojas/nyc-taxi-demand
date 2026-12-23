@@ -110,3 +110,14 @@ def test_predict_with_unseen_zone_does_not_fail():
 
     assert len(pred) == len(rows)
     assert np.isfinite(pred).all()
+
+
+def test_predict_never_returns_negative(monkeypatch):
+    data = _make_data()
+    model = LightGBMForecaster(params=LIGHT_PARAMS).fit(data)
+    monkeypatch.setattr(model.model, "predict", lambda X: np.full(len(X), -5.0))
+
+    pred = model.predict(data)
+
+    assert (pred >= 0).all()
+    assert (pred == 0).all()

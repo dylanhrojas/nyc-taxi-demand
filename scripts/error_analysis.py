@@ -1,6 +1,7 @@
 import pathlib
 
 import pandas as pd
+from pandas.tseries.holiday import USFederalHolidayCalendar
 
 from src.models.analysis import error_by_group
 
@@ -43,6 +44,43 @@ def by_zone(predictions: pd.DataFrame, zones: pd.DataFrame) -> pd.DataFrame:
     return merged
 
 
+def december_gap(predictions: pd.DataFrame) -> pd.DataFrame:
+    """Compare seasonal naive and LightGBM day by day for December 2025.
+
+    Args:
+        predictions (pd.DataFrame): output of `collect_predictions`, with `model`,
+            `test_month`, `hour_ts`, `pickups` and `abs_err`.
+
+    Returns:
+        pd.DataFrame: one row per day, sorted by `gap` descending, with `date`,
+        `mae_seasonal_naive`, `mae_lightgbm`, `gap` (seasonal naive MAE minus
+        LightGBM MAE), `is_holiday` and `is_holiday_adjacent` (US federal holidays).
+    """
+    filtered = predictions[
+        (predictions["test_month"] == "2025-12")
+        & (predictions["model"].isin(["seasonal_naive", "lightgbm"]))
+    ].copy()
+    filtered["date"] = filtered["hour_ts"].dt.normalize()
+    metrics_by_date = error_by_group(filtered, by=["date"])
+    mae_by_date = (
+        metrics_by_date.pivot(index="date", columns="model", values="mae")
+        .add_prefix("mae_")
+        .reset_index()
+    )
+
+    mae_by_date["gap"] = mae_by_date["mae_seasonal_naive"] - mae_by_date["mae_lightgbm"]
+    holidays = USFederalHolidayCalendar().holidays(
+        start=mae_by_date["date"].min() - pd.Timedelta(days=1),
+        end=mae_by_date["date"].max() + pd.Timedelta(days=1),
+    )
+    mae_by_date["is_holiday"] = mae_by_date["date"].isin(holidays)
+    mae_by_date["is_holiday_adjacent"] = (mae_by_date["date"] - pd.Timedelta(days=1)).isin(
+        holidays
+    ) | (mae_by_date["date"] + pd.Timedelta(days=1)).isin(holidays)
+
+    return mae_by_date.sort_values("gap", ascending=False)
+
+
 def main() -> None:
     predictions = pd.read_parquet(INPUT_PATH)
     zones = pd.read_csv(ZONES_PATH)[["LocationID", "Zone"]].rename(
@@ -57,6 +95,18 @@ def main() -> None:
     wape_cols = ["zone_name", "wape_seasonal_naive", "wape_last_24h", "wape_lightgbm"]
     wape_table = result.sort_values("wape_lightgbm", ascending=False)[wape_cols].round(3)
     print(wape_table.to_string(index=False))
+
+    gap_by_date = december_gap(predictions)
+    print("\n== December: days with the largest gap ==")
+    print(gap_by_date.head(10).round(2).to_string(index=False))
+
+    def improvement(days: pd.DataFrame) -> float:
+        return 1 - days["mae_lightgbm"].mean() / days["mae_seasonal_naive"].mean()
+
+    holiday_days = gap_by_date["is_holiday"] | gap_by_date["is_holiday_adjacent"]
+    print(f"\nImprovement, all December: {improvement(gap_by_date):.1%}")
+    no_holiday = improvement(gap_by_date[~holiday_days])
+    print(f"Improvement, without holiday and adjacent days: {no_holiday:.1%}")
 
 
 if __name__ == "__main__":

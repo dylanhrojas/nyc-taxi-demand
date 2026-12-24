@@ -1,5 +1,6 @@
 import pathlib
 
+import numpy as np
 import pandas as pd
 from pandas.tseries.holiday import USFederalHolidayCalendar
 
@@ -9,6 +10,28 @@ INPUT_PATH = (
     pathlib.Path(__file__).resolve().parents[1] / "data" / "analysis" / "predictions.parquet"
 )
 ZONES_PATH = pathlib.Path(__file__).resolve().parents[1] / "docs" / "taxi_zone_lookup.csv"
+
+
+def pivot_models(metrics: pd.DataFrame, index: str) -> pd.DataFrame:
+    """Reshape `error_by_group` output to one row per group, with a column per model.
+
+    Args:
+        metrics (pd.DataFrame): output of `error_by_group` with `by=[index]`.
+        index (str): the grouping column, for example `"zone_id"` or `"hour"`.
+
+    Returns:
+        pd.DataFrame: one row per group, with `index`, `mae_<model>`, `wape_<model>`,
+        `volume` (mean `pickups` per row) and `improvement_vs_naive`
+        (`1 - mae_lightgbm / mae_seasonal_naive`).
+    """
+    mae = metrics.pivot(index=index, columns="model", values="mae").add_prefix("mae_")
+    wape = metrics.pivot(index=index, columns="model", values="wape").add_prefix("wape_")
+    volume = metrics.groupby(index)["volume"].first()
+
+    table = pd.concat([mae, wape, volume], axis=1).reset_index()
+    table["improvement_vs_naive"] = 1 - table["mae_lightgbm"] / table["mae_seasonal_naive"]
+
+    return table
 
 
 def by_zone(predictions: pd.DataFrame, zones: pd.DataFrame) -> pd.DataFrame:
@@ -26,18 +49,9 @@ def by_zone(predictions: pd.DataFrame, zones: pd.DataFrame) -> pd.DataFrame:
         (`1 - mae_lightgbm / mae_seasonal_naive`).
     """
     metrics_by_zone = error_by_group(predictions, by=["zone_id"])
-    mae_by_zone = metrics_by_zone.pivot(index="zone_id", columns="model", values="mae").add_prefix(
-        "mae_"
-    )
-    wape_by_zone = metrics_by_zone.pivot(
-        index="zone_id", columns="model", values="wape"
-    ).add_prefix("wape_")
-    volume_by_zone = metrics_by_zone.groupby("zone_id")["volume"].first()
-
-    metrics_table = pd.concat([mae_by_zone, wape_by_zone, volume_by_zone], axis=1).reset_index()
+    metrics_table = pivot_models(metrics_by_zone, index="zone_id")
 
     merged = pd.merge(metrics_table, zones, how="left", on="zone_id")
-    merged["improvement_vs_naive"] = 1 - merged["mae_lightgbm"] / merged["mae_seasonal_naive"]
     merged = merged.sort_values(by="mae_lightgbm", ascending=False)
 
     assert merged["zone_name"].notna().all()
@@ -81,6 +95,54 @@ def december_gap(predictions: pd.DataFrame) -> pd.DataFrame:
     return mae_by_date.sort_values("gap", ascending=False)
 
 
+def add_time_columns(predictions: pd.DataFrame) -> pd.DataFrame:
+    """Add the hour of day and the day type (weekday or weekend) to the predictions.
+
+    Args:
+        predictions (pd.DataFrame): predictions with an `hour_ts` column.
+
+    Returns:
+        pd.DataFrame: copy of `predictions` with `hour` (0 to 23) and `day_type`
+        (`"weekend"` for Saturday and Sunday, `"weekday"` otherwise).
+    """
+    with_time = predictions.copy()
+    with_time["hour"] = with_time["hour_ts"].dt.hour
+    with_time["day_type"] = np.where(with_time["hour_ts"].dt.day_of_week >= 5, "weekend", "weekday")
+    return with_time
+
+
+def by_hour(predictions: pd.DataFrame) -> pd.DataFrame:
+    """Build the error table by hour of day for the three models.
+
+    Args:
+        predictions (pd.DataFrame): output of `collect_predictions`, with `model`,
+            `hour_ts`, `pickups` and `abs_err`.
+
+    Returns:
+        pd.DataFrame: one row per hour (0 to 23), in hour order, with `mae_<model>`,
+        `wape_<model>`, `volume` (mean `pickups` per zone and hour) and
+        `improvement_vs_naive` (`1 - mae_lightgbm / mae_seasonal_naive`).
+    """
+    with_time = add_time_columns(predictions)
+    return pivot_models(error_by_group(with_time, by=["hour"]), index="hour")
+
+
+def by_daytype(predictions: pd.DataFrame) -> pd.DataFrame:
+    """Build the error table for weekdays and weekends for the three models.
+
+    Args:
+        predictions (pd.DataFrame): output of `collect_predictions`, with `model`,
+            `hour_ts`, `pickups` and `abs_err`.
+
+    Returns:
+        pd.DataFrame: one row for `weekday` and one for `weekend`, with `mae_<model>`,
+        `wape_<model>`, `volume` (mean `pickups` per zone and hour) and
+        `improvement_vs_naive` (`1 - mae_lightgbm / mae_seasonal_naive`).
+    """
+    with_time = add_time_columns(predictions)
+    return pivot_models(error_by_group(with_time, by=["day_type"]), index="day_type")
+
+
 def main() -> None:
     predictions = pd.read_parquet(INPUT_PATH)
     zones = pd.read_csv(ZONES_PATH)[["LocationID", "Zone"]].rename(
@@ -98,7 +160,11 @@ def main() -> None:
 
     gap_by_date = december_gap(predictions)
     print("\n== December: days with the largest gap ==")
-    print(gap_by_date.head(10).round(2).to_string(index=False))
+    print(
+        gap_by_date.head(10)
+        .round({"mae_lightgbm": 2, "mae_seasonal_naive": 2, "gap": 2})
+        .to_string(index=False)
+    )
 
     def improvement(days: pd.DataFrame) -> float:
         return 1 - days["mae_lightgbm"].mean() / days["mae_seasonal_naive"].mean()
@@ -107,6 +173,23 @@ def main() -> None:
     print(f"\nImprovement, all December: {improvement(gap_by_date):.1%}")
     no_holiday = improvement(gap_by_date[~holiday_days])
     print(f"Improvement, without holiday and adjacent days: {no_holiday:.1%}")
+
+    columns = [
+        "volume",
+        "mae_seasonal_naive",
+        "mae_lightgbm",
+        "wape_seasonal_naive",
+        "wape_lightgbm",
+        "improvement_vs_naive",
+    ]
+
+    print("\n== By hour ==")
+    hour_table = by_hour(predictions)
+    print(hour_table[["hour", *columns]].round(3).to_string(index=False))
+
+    print("\n== Weekday vs weekend ==")
+    day_type_table = by_daytype(predictions)
+    print(day_type_table[["day_type", *columns]].round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

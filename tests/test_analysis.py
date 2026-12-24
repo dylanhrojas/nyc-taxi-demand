@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd
+import pytest
 
-from src.models.analysis import collect_predictions
+from src.models.analysis import collect_predictions, error_by_group
 
 TEST_MONTHS_SMALL = ("2025-09", "2025-10")
 
@@ -20,6 +21,24 @@ def _make_hourly_data():
             )
         )
     return pd.concat(frames, ignore_index=True)
+
+
+def _make_predictions():
+    return pd.DataFrame(
+        {
+            "model": ["a", "a", "a", "a", "b", "b"],
+            "zone_id": [1, 1, 2, 2, 3, 3],
+            "pickups": [10, 10, 100, 100, 0, 0],
+            "abs_err": [2.0, 4.0, 10.0, 10.0, 1.0, 1.0],
+        }
+    )
+
+
+def _get_row(result, model, zone_id=None):
+    mask = result["model"] == model
+    if zone_id is not None:
+        mask &= result["zone_id"] == zone_id
+    return result[mask].iloc[0]
 
 
 class _ConstantModel:
@@ -95,3 +114,38 @@ def test_collect_predictions_labels_test_month():
     pd.testing.assert_series_equal(
         result["hour_ts"].dt.strftime("%Y-%m"), result["test_month"], check_names=False
     )
+
+
+def test_error_by_group_computes_mae_wape_and_volume():
+    result = error_by_group(_make_predictions(), by=["zone_id"])
+    row_1 = _get_row(result, "a", 1)
+    row_2 = _get_row(result, "a", 2)
+
+    assert row_1["mae"] == pytest.approx(3)
+    assert row_1["wape"] == pytest.approx(0.3)
+    assert row_1["volume"] == pytest.approx(10)
+
+    assert row_2["mae"] == pytest.approx(10)
+    assert row_2["wape"] == pytest.approx(0.1)
+    assert row_2["volume"] == pytest.approx(100)
+
+
+def test_error_by_group_wape_is_ratio_of_sums_not_mean_of_ratios():
+    result = error_by_group(_make_predictions(), by=[])
+    row_a = _get_row(result, "a")
+
+    assert row_a["wape"] == pytest.approx(26 / 220)
+
+
+def test_error_by_group_raises_on_missing_column():
+    with pytest.raises(ValueError, match="nope"):
+        error_by_group(_make_predictions(), by=["nope"])
+
+
+def test_error_by_group_wape_is_nan_when_group_has_no_pickups():
+    result = error_by_group(_make_predictions(), by=["zone_id"])
+    row = _get_row(result, "b", 3)
+
+    assert pd.isna(row["wape"])
+    assert row["mae"] == 1
+    assert row["volume"] == 0

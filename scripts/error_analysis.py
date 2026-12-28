@@ -143,6 +143,34 @@ def by_daytype(predictions: pd.DataFrame) -> pd.DataFrame:
     return pivot_models(error_by_group(with_time, by=["day_type"]), index="day_type")
 
 
+def worst_days(predictions: pd.DataFrame) -> pd.DataFrame:
+    """Rank the days of the test period by LightGBM error.
+
+    Args:
+        predictions (pd.DataFrame): output of `collect_predictions`, with `model`,
+            `hour_ts`, `pickups` and `abs_err`.
+
+    Returns:
+        pd.DataFrame: one row per day from September to December 2025, sorted by `mae`
+        descending, with `date`, `mae`, `wape`, `volume` (mean `pickups` per zone and
+        hour), `is_holiday` and `is_holiday_adjacent` (US federal holidays).
+    """
+    filtered = predictions[predictions["model"] == "lightgbm"].copy()
+    filtered["date"] = filtered["hour_ts"].dt.normalize()
+    mae_by_date = error_by_group(filtered, by=["date"])
+
+    holidays = USFederalHolidayCalendar().holidays(
+        start=mae_by_date["date"].min() - pd.Timedelta(days=1),
+        end=mae_by_date["date"].max() + pd.Timedelta(days=1),
+    )
+    mae_by_date["is_holiday"] = mae_by_date["date"].isin(holidays)
+    mae_by_date["is_holiday_adjacent"] = (mae_by_date["date"] - pd.Timedelta(days=1)).isin(
+        holidays
+    ) | (mae_by_date["date"] + pd.Timedelta(days=1)).isin(holidays)
+
+    return mae_by_date.sort_values("mae", ascending=False)
+
+
 def main() -> None:
     predictions = pd.read_parquet(INPUT_PATH)
     zones = pd.read_csv(ZONES_PATH)[["LocationID", "Zone"]].rename(
@@ -190,6 +218,16 @@ def main() -> None:
     print("\n== Weekday vs weekend ==")
     day_type_table = by_daytype(predictions)
     print(day_type_table[["day_type", *columns]].round(3).to_string(index=False))
+
+    print("\n== Worst days by MAE (LightGBM) ==")
+    days = worst_days(predictions)
+    day_columns = ["date", "mae", "wape", "volume", "is_holiday", "is_holiday_adjacent"]
+    rounding = {"mae": 2, "wape": 3, "volume": 1}
+    print(days[day_columns].head(10).round(rounding).to_string(index=False))
+
+    print("\n== Worst days by WAPE (LightGBM) ==")
+    worst_by_wape = days.sort_values("wape", ascending=False)
+    print(worst_by_wape[day_columns].head(10).round(rounding).to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -150,3 +150,17 @@ class LightGBMForecaster:
             pre[cat] = pd.Categorical(pre[cat], categories=self._zone_categories)
 
         return pre
+
+    @property
+    def zone_categories(self) -> list | None:
+        return self._zone_categories
+
+    @classmethod
+    def from_booster(
+        cls, booster: lgb.Booster, params: dict, features: list[str], zone_categories: list
+    ) -> Self:
+        forecaster = cls(params=params, features=features)
+        forecaster.model = booster
+        forecaster._zone_categories = list(zone_categories)
+
+        return forecaster

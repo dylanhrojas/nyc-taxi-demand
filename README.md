@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/dylanhrojas/nyc-taxi-demand/actions/workflows/ci.yml/badge.svg)](https://github.com/dylanhrojas/nyc-taxi-demand/actions/workflows/ci.yml)
 
-Hourly taxi demand forecasting for NYC's 20 busiest pickup zones, built on S3 and Athena. Work in progress.
+Hourly taxi demand forecasting for NYC's 20 busiest pickup zones, built on S3 and Athena, with a LightGBM forecast model. Work in progress.
 
 - Data: NYC yellow-taxi trips (2025), 12 months, ~48.7M rows.
 - Pipeline: S3 -> External table on Athena -> Cleaning and aggregation by hour -> Parquet in `curated/`.
@@ -19,7 +19,7 @@ See [cleaning rules](docs/sql_checks.md).
     - Times Sq/Theatre District is the most stable (0.34), followed by JFK (0.37)
     - May has the highest average pickups (176)
     - August has the lowest average pickups (134)
-- Status: Model trained and backtested; API and dashboard pending
+- Status: Model trained and backtested; API runs locally (see [Running the API locally](#running-the-api-locally)); dashboard pending
 
 ## Query Optimization
 

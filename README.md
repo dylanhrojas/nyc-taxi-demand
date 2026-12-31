@@ -39,6 +39,54 @@ Takeaways:
 - Partitioning by month cuts data scanned by 91% compared with unpartitioned Parquet.
 - Median runtime drops from 1.71 s (CSV) to 0.78 s (partitioned Parquet), a smaller gain than in data scanned.
 
+## How the model is validated
+
+A random split is not used. It would place hours next to each test hour in the training set, so the model could interpolate instead of forecast and the error would look better than it really is.
+
+### Forecasting rules and folds
+
+Forecast horizon: 24h with origin at 00:00. Data only before origin.
+No lags lower than 24h. Moving averages must also finish before origin.
+
+| Fold | Training            | Test      |
+|------|---------------------|-----------|
+| 1    | January – August    | September |
+| 2    | January – September | October   |
+| 3    | January – October   | November  |
+| 4    | January – November  | December  |
+
+### Chosen parameters
+
+Chosen on Jun to Aug validation folds, not on the test months. Full list in [docs/results_table.md](docs/results_table.md).
+
+- `objective`: l1
+- `learning_rate`: 0.1
+- `n_estimators`: 500
+- `num_leaves`: 63
+- `min_child_samples`: 100
+- `subsample`: 0.8
+- `subsample_freq`: 1
+- `colsample_bytree`: 0.8
+
+### Features
+
+- `zone_rank` is excluded because it uses same-hour `pickups`, which is the target.
+- A test checks that changing `pickups` after the forecast origin does not change any feature ([test_features.py](tests/test_features.py)).
+
+### Limitations
+
+- `lag_168h` carries the previous week into the forecast, so error rises on days that follow a holiday week (Dec 4, 5 and 6).
+- One year of data: Thanksgiving and Christmas only appear in test months, and the September fold never saw `month=9`. Without `month` the September MAE drops 16%; this was a diagnostic only and the model was not changed.
+- Only US federal holidays, no weather or events. Sep 4 and Sep 6 have no calendar explanation and their cause was not identified. Both were underpredicted.
+
+### Time zone and DST
+
+`hour_ts` is New York local wall-clock time, with no time zone. Every zone has exactly 24 rows per day.
+Two DST hours are anomalous (all zones summed): 2025-03-09 02:00 does not exist (0 `pickups`), and 2025-11-02 01:00 happens twice and both are added up.
+Lags count rows, not clock time, so they are off by one hour around these days. The two rows are kept as they are: 2 days out of 365.
+
+For details, see [docs/forecasting.md](docs/forecasting.md).
+
 ## Forecast results
 
 Hourly pickups per zone, forecast 24 hours ahead. LightGBM is compared with two

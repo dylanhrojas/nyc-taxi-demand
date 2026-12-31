@@ -108,6 +108,79 @@ Full tables (MAE, WAPE, parameters) in [docs/results_table.md](docs/results_tabl
 
 Error analysis by zone, hour, weekday and holiday, including where LightGBM does not beat seasonal naive, in [docs/error_analysis.md](docs/error_analysis.md).
 
+## Running the API locally
+
+A minimal FastAPI app serves the forecast of one day for one zone. It only runs locally.
+
+`data/` is not in the repository, so the history and the model must be created first.
+Run every command from the repository root.
+
+1. Install the dependencies: `uv sync`.
+2. Create a `.env` file with `TAXI_BUCKET=<BUCKET>` and AWS credentials that can read it.
+3. Download the hourly history from S3 into `data/curated_hourly/`:
+
+   ```bash
+   uv run --env-file .env python -m scripts.export_curated_hourly
+   ```
+
+4. Train the final model and save it locally, without uploading it to S3 (it is written to
+   `data/models/lightgbm/latest`):
+
+   ```bash
+   uv run python -m scripts.train_final --no-upload
+   ```
+
+5. Start the API:
+
+   ```bash
+   uv run uvicorn src.api.main:app
+   ```
+
+The interactive documentation is at <http://127.0.0.1:8000/docs>. `GET /health` returns
+`{"status": "ok"}`.
+
+### Example: `POST /forecast`
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/forecast \
+  -H "Content-Type: application/json" \
+  -d '{"zone_id": 237, "date": "2025-10-15"}'
+```
+
+Response (24 hourly points; most are omitted here and `pickups` is rounded to one decimal):
+
+```json
+{
+  "zone_id": 237,
+  "date": "2025-10-15",
+  "model_version": "20261229T174128Z",
+  "forecast": [
+    {"hour_ts": "2025-10-15T00:00:00", "pickups": 50.6},
+    {"hour_ts": "2025-10-15T01:00:00", "pickups": 15.6},
+    {"hour_ts": "2025-10-15T02:00:00", "pickups": 5.6},
+    "...",
+    {"hour_ts": "2025-10-15T18:00:00", "pickups": 599.8},
+    "...",
+    {"hour_ts": "2025-10-15T23:00:00", "pickups": 145.0}
+  ]
+}
+```
+
+How it works:
+
+- The forecast origin is 00:00 of `date` and it covers the 24 hours of that day.
+- It only uses the 168 hours before the origin, even when the requested day is already in
+  the data, so the real pickups of that day are never used.
+- `zone_id` must be one of the 20 modeled zones ([docs/top_zones.md](docs/top_zones.md)).
+- With the 2025 history, valid dates go from 2025-01-08 to 2026-01-01. Outside that range
+  there are no 168 consecutive hours before the origin.
+
+| Status | When |
+|---|---|
+| 200 | valid request |
+| 404 | `zone_id` is not one of the modeled zones |
+| 422 | `date` is out of range (not enough history), or the body is invalid (wrong date format, missing or extra fields) |
+
 ## Running the SQL
 
 The SQL files use `<BUCKET>` as a placeholder for the S3 bucket name created by Terraform

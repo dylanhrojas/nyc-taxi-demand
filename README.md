@@ -58,6 +58,8 @@ MAE in pickups per zone and hour (lower is better):
 Overall WAPE is 15.4% for LightGBM against 21.9% for seasonal naive.
 Full tables (MAE, WAPE, parameters) in [docs/results_table.md](docs/results_table.md).
 
+Error analysis by zone, hour, weekday and holiday, including where LightGBM does not beat seasonal naive, in [docs/error_analysis.md](docs/error_analysis.md).
+
 ## Running the SQL
 
 The SQL files use `<BUCKET>` as a placeholder for the S3 bucket name created by Terraform
